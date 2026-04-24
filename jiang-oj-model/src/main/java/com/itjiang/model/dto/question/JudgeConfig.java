@@ -1,6 +1,5 @@
 package com.itjiang.model.dto.question;
 
-import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**

@@ -1,6 +1,5 @@
 package com.itjiang.model.codesandbox;
 
-import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
@@ -13,12 +12,18 @@ import lombok.Data;
 @Data
 public class JudgeInfo {
 
-    @Schema(description = "程序执行信息")
+    /**
+     * 程序执行信息
+     */
     private String message;
 
-    @Schema(description = "消耗的内存")
+    /**
+     * 消耗的内存
+     */
     private Long memory;
 
-    @Schema(description = "消耗的时间")
+    /**
+     * 消耗的时间
+     */
     private Long time;
 }
