@@ -1,0 +1,57 @@
+package com.itjiang.model.dto.user;
+
+import com.itjiang.common.common.PageRequest;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+
+import java.io.Serializable;
+
+
+/**
+ * package com.itjiang.jiangoj.common
+ *
+ * @author 江小康
+ * date 2026/4/19 23:09
+ * description 用户查询请求
+ */
+@EqualsAndHashCode(callSuper = true)
+@Data
+public class UserQueryRequest extends PageRequest implements Serializable {
+    private static final long serialVersionUID = 1L;
+
+    /**
+     * id
+     */
+    private Long id;
+
+
+    /**
+     * 微信开放平台id
+     */
+    private String unionId;
+
+
+    /**
+     * 公众号openId
+     */
+    private String mpOpenId;
+
+
+    /**
+     * 用户昵称
+     */
+    private String userName;
+
+
+    /**
+     * 简介
+     */
+    private String userProfile;
+
+
+    /**
+     * 用户角色：user/admin/ban
+     */
+    private String userRole;
+
+}

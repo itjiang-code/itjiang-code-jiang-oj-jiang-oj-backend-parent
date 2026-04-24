@@ -1,0 +1,98 @@
+package com.itjiang.model.entity;
+
+import com.baomidou.mybatisplus.annotation.*;
+import lombok.Data;
+
+import java.io.Serializable;
+import java.util.Date;
+
+/**
+ * package com.itjiang.jiangoj.common
+ *
+ * @author 江小康
+ * date 2026/4/19 23:09
+ * description 用户表
+ */
+@TableName(value = "user")
+@Data
+public class User implements Serializable {
+
+    @TableField(exist = false)
+    private static final long serialVersionUID = 1L;
+
+    /**
+     * id
+     */
+    @TableId(type = IdType.ASSIGN_ID) //防止被爬虫
+    private Long id;
+
+
+    /**
+     * 用户账号
+     */
+    private String userAccount;
+
+
+    /**
+     * 用户密码
+     */
+    private String userPassword;
+
+
+    /**
+     * 开放平台id
+     */
+    private String unionId;
+
+
+    /**
+     * 公众号openId
+     */
+    private String mpOpenId;
+
+
+    /**
+     * 用户昵称
+     */
+    private String userName;
+
+
+    /**
+     * 用户头像
+     */
+    private String userAvatar;
+
+
+    /**
+     * 用户简介
+     */
+    private String userProfile;
+
+
+    /**
+     * 用户角色：user/admin/ban
+     */
+    private String userRole;
+
+
+    /**
+     * 创建时间
+     */
+    private Date createTime;
+
+
+    /**
+     * 更新时间
+     */
+    private Date updateTime;
+
+
+    /**
+     * 是否逻辑删除
+     */
+    @TableLogic
+    @TableField("isDelete")
+    private Integer isDelete;
+
+
+}
