@@ -12,6 +12,7 @@ import java.util.Date;
 /**
  * 题目提交封装类
  * @TableName question
+ * @author 江小康
  */
 @Data
 public class QuestionSubmitVO implements Serializable {

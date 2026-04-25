@@ -1,0 +1,40 @@
+spring:
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+    gateway:
+      routes:
+        - id: jiang-oj-user-service
+          uri: lb://jiang-oj-user-service
+          predicates:
+            - Path=/api/user/**
+        - id: jiang-oj-question-service
+          uri: lb://jiang-oj-question-service
+          predicates:
+            - Path=/api/question/**
+        - id: jiang-oj-judge-service
+          uri: lb://jiang-oj-judge-service
+          predicates:
+            - Path=/api/judge/**
+  application:
+    name: jiang-oj-gateway
+  main:
+    web-application-type: reactive
+server:
+  port: 8101
+knife4j:
+  # 网关聚合配置
+  gateway:
+    # 开启网关聚合
+    enabled: true
+    # 服务发现模式
+    strategy: discover
+    discover:
+      # 开启服务发现
+      enabled: true
+      # 指定微服务的Swagger版本：swagger3 = OpenAPI3.0（你用的v3就是这个）
+      version: OpenAPI3
+  # 【必须加】基础配置，解决Swagger3兼容问题
+  openapi:
+    enabled: true

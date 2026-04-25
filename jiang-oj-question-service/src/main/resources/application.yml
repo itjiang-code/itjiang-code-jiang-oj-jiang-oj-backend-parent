@@ -1,0 +1,67 @@
+spring:
+  # 配置nacos注册中心的地址
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+        # 关键1：强制只使用物理网卡，屏蔽VMware虚拟网卡
+        use-only-site-local-interfaces: true
+        # 关键2：关闭临时IP、跨网段注册校验
+        ephemeral: true
+        # 关闭注册失败强制宕机（核心解决启动崩溃）
+        fail-fast: false
+  application:
+    name: jiang-oj-question-service
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    url: "jdbc:mysql://localhost:3306/jiang_oj?useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=GMT%2b8"
+    username: root
+    password: root
+    hikari:
+      connection-test-query: SELECT 1
+      connection-timeout: 60000
+      idle-timeout: 300000
+      max-lifetime: 480000
+      maximum-pool-size: 8
+      minimum-idle: 3
+      pool-name: SPHHikariPool
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 150MB
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+  session:
+    store-type: redis
+  rabbitmq:
+    host: localhost
+    port: 5672
+    password: guest
+    username: guest
+    virtual-host: /
+
+
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: false
+
+server:
+  port: 8103
+  servlet:
+    context-path: /api/question
+    cookie:
+      max-age: 2592000
+      path: "/api"
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+#代码沙箱配置
+codesandbox:
+  type: remote
