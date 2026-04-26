@@ -350,7 +350,3 @@ spring:
 
 - **项目地址**：https://github.com/jiang-oj/jiang-oj-backend-parent
 - **问题反馈**：https://github.com/jiang-oj/jiang-oj-backend-parent/issues
-
-## 🌟 致谢
-
-感谢所有为项目做出贡献的开发者和用户！
